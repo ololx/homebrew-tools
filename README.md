@@ -40,6 +40,20 @@ brew install --cask sbc-bitpool-expander
 brew install --cask create-symlink
 ```
 
+#### Quick Symlink
+
+[Quick Symlink 0.10.5](https://github.com/ololx/quick-symlink/releases/tag/v0.10.5) requires Apple Silicon. Gatekeeper may block the app on first launch because it has an ad hoc signature.
+
+If you already have a newer build, keep it and skip the cask. Otherwise, move any manually installed copy out of `/Applications` first.
+
+```sh
+brew install --cask ololx/tools/quick-symlink
+```
+
+Open Quick Symlink. If the menus are missing in Finder, enable **symlink actions** and **hard link actions** in System Settings under Finder Extensions.
+
+Homebrew 7.0.22 warns about the deprecated Ruby hooks used to register the extensions. In developer mode it rejects them.
+
 ### Updating
 
 To update Casks from this tap, use the standard brew upgrade command.
@@ -48,11 +62,18 @@ To update Casks from this tap, use the standard brew upgrade command.
 brew upgrade
 ```
 
+To update Quick Symlink only, run
+
+```sh
+brew update
+brew upgrade --cask ololx/tools/quick-symlink
+```
+
 ### Uninstalling
 
 #### Remove Cask
 
-To remove a previously installed Cask, use the standard brew upgrade command.
+To remove a previously installed Cask, use the standard brew uninstall command.
 
 ```sh
 brew uninstall --cask <cask name>
@@ -66,6 +87,12 @@ brew uninstall --cask sbc-bitpool-expander
 
 # remove Create Symlink
 brew uninstall --cask create-symlink
+```
+
+To remove Quick Symlink and keep your settings, run
+
+```sh
+brew uninstall --cask ololx/tools/quick-symlink
 ```
 
 Some Casks also support zap to remove related configuration files.
@@ -88,6 +115,7 @@ brew untap ololx/tools
 |----------------------|----------------------------------------------------------------------|----------|
 | sbc-bitpool-expander | Simple app to adjust Bluetooth SBC bitpool value                     | [GitHub](https://github.com/ololx/sbc-bitpool-expander) |
 | create-symlink       | Automator Quick Action / Service to create symbolic links via Finder | [GitHub](https://github.com/ololx/create-symlink) |
+| quick-symlink        | Finder extensions for symbolic links and hard links                 | [GitHub](https://github.com/ololx/quick-symlink) |
 
 ## 🐞 Reporting Issues
 
