@@ -38,20 +38,21 @@ brew install --cask sbc-bitpool-expander
 
 # install Create Symlink
 brew install --cask create-symlink
-
-# install Quick Symlink
-brew install --cask ololx/tools/quick-symlink
 ```
 
 #### Quick Symlink
 
-The [0.10.5 release](https://github.com/ololx/quick-symlink/releases/tag/v0.10.5) runs on Apple Silicon only. It is ad hoc signed, so macOS may block the first launch. The cask leaves Gatekeeper and quarantine settings intact.
+[Quick Symlink 0.10.5](https://github.com/ololx/quick-symlink/releases/tag/v0.10.5) requires Apple Silicon. Gatekeeper may block the app on first launch because it has an ad hoc signature.
 
-Homebrew installs `quick-symlink.app` in Applications by default and asks macOS to register both bundled Finder extensions. Open the app and enable **symlink actions** and **hard link actions** in the Finder extensions settings if needed.
+If you already have a newer build, keep it and skip the cask. Otherwise, move any manually installed copy out of `/Applications` first.
 
-If you installed Quick Symlink manually, check your version first. Back up the existing app outside Applications and move it out of the way before installing the cask. Keep your current copy if it is a newer development build.
+```sh
+brew install --cask ololx/tools/quick-symlink
+```
 
-Homebrew 7.0.22 warns that the Ruby hooks used for PlugInKit registration are deprecated. Homebrew developer mode rejects these hooks. Registration is best effort and leaves your choice of enabled extensions unchanged.
+Open Quick Symlink. If the menus are missing in Finder, enable **symlink actions** and **hard link actions** in System Settings under Finder Extensions.
+
+Homebrew 7.0.22 warns about the deprecated Ruby hooks used to register the extensions. In developer mode it rejects them.
 
 ### Updating
 
@@ -61,7 +62,7 @@ To update Casks from this tap, use the standard brew upgrade command.
 brew upgrade
 ```
 
-To update Quick Symlink alone once a newer version is available in this tap, run
+To update Quick Symlink only, run
 
 ```sh
 brew update
@@ -86,8 +87,11 @@ brew uninstall --cask sbc-bitpool-expander
 
 # remove Create Symlink
 brew uninstall --cask create-symlink
+```
 
-# unregister the Finder extensions and remove Quick Symlink, keeping preferences
+To remove Quick Symlink and keep your settings, run
+
+```sh
 brew uninstall --cask ololx/tools/quick-symlink
 ```
 

@@ -16,7 +16,6 @@ cask "quick-symlink" do
 
   app "quick-symlink.app"
 
-  # PlugInKit needs the current user's session. Register each bundle independently.
   postflight do
     %w[soft hard].each do |kind|
       plugin = "#{appdir}/quick-symlink.app/Contents/PlugIns/#{kind}-link-actions-extension.appex"
@@ -24,7 +23,6 @@ cask "quick-symlink" do
     end
   end
 
-  # Unregister the old paths before Homebrew moves the app during removal or upgrade.
   uninstall_preflight do
     %w[soft hard].each do |kind|
       plugin = "#{appdir}/quick-symlink.app/Contents/PlugIns/#{kind}-link-actions-extension.appex"
